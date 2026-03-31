@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\LoginRequest;
+use App\Services\TwoFactorService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -31,9 +32,31 @@ class AuthenticatedSessionController extends Controller
     {
         $request->authenticate();
 
+        $user = Auth::user();
+
+        // Si le 2FA est activé et que l'utilisateur a un numéro de téléphone
+        if ($user->two_factor_enabled && $user->phone_number) {
+            Auth::logout();
+
+            session([
+                'pending_2fa_user_id' => $user->id,
+                'pending_2fa_remember' => $request->boolean('remember'),
+            ]);
+
+            app(TwoFactorService::class)->generateAndSend($user);
+
+            $request->session()->regenerate();
+
+            return redirect()->route('two-factor.show');
+        }
+
         $request->session()->regenerate();
 
-        return redirect()->intended(route('dashboard', absolute: false));
+        if($request->user()->isAdmin()) {
+            return redirect()->intended(route('admin.dashboard', absolute: false));
+        }
+        // dd('ici');
+        return redirect()->intended(route('Home', absolute: false));
     }
 
     /**

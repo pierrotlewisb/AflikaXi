@@ -1,0 +1,40 @@
+Voici l'état exact de chaque fichier suspect :
+
+Ce qui est actif (NE PAS TOUCHER)
+
+resources/js/Pages/          ← Pages Inertia actives
+resources/js/Components/     ← Composants actifs
+resources/js/utils/          ← Utils actifs
+resources/js/app.js          ← Point d'entrée Inertia
+resources/js/i18n.js         ← Traductions
+resources/js/bootstrap.js    ← Config axios
+Ce que tu peux supprimer — étape par étape
+Étape 1 — resources/jsLast/ (backup entier)
+C'est une copie de sauvegarde manuelle. Contient des fichiers Breeze par défaut (Dashboard.vue, Welcome.vue, Profile/). Rien d'unique dedans.
+→ Tu peux supprimer ce dossier entier.
+
+Étape 2 — resources/js/src/ (ancienne SPA Vue Router)
+C'est ton ancienne app avant Inertia. Elle a son propre main.js, router/index.js, et des copies de toutes tes pages. Plus utilisée depuis la migration Inertia.
+→ Tu peux supprimer ce dossier entier.
+
+Étape 3 — Doublons dans Pages/
+Fichier à supprimer	Remplacé par
+Pages/Login.vue	Pages/Auth/Login.vue ✅
+Pages/Register.vue	Pages/Auth/Register.vue ✅
+Pages/ForgotMdp.vue	Pages/Auth/ForgotPassword.vue ✅
+Pages/Profile/ (dossier)	Pages/Profil.vue ✅
+Ces 3 fichiers racines sont l'ancienne version sans Inertia — ils ne s'affichent jamais car les routes pointent vers les versions dans Auth/.
+
+Étape 4 — Fichiers "copy"
+Fichier	Action
+Auth/ForgotPassword copy.vue	Supprimer
+Auth/Register copy.vue	Supprimer
+Étape 5 — Fichiers mal placés dans Pages/
+Fichier	Problème	Action
+Pages/App.vue	Appartient à l'ancienne SPA	Vérifier si utile, sinon supprimer
+Pages/main.js	Point d'entrée de l'ancienne SPA	Supprimer
+Pages/article.vue	Minuscule, probablement ébauche	Vérifier le contenu avant de décider
+Résumé
+En tout : ~80 fichiers à supprimer, 0 perte de code actif. L'app Inertia dans Pages/ reste intacte.
+
+Commence par les étapes 1 et 2 (dossiers entiers), c'est le plus simple. Dis-moi si tu veux que je vérifie le contenu d'un fichier spécifique avant que tu le supprimes.

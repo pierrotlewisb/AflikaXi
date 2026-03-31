@@ -1,0 +1,49 @@
+@import"https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600&display=swap";
+
+* {
+    margin: 0;
+    padding: 0;
+    outline: none;
+    border: none;
+    resize: none;
+    text-decoration: none;
+    box-sizing: border-box;
+    letter-spacing: 1.5px;
+    font-family: "Poppins", sans-serif
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    background-image: url('/images/back.webp');
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center center;
+    background-attachment: fixed;
+    object-fit: cover;
+}
+
+html {
+    scroll-behavior: smooth
+}
+
+button {
+    cursor: pointer
+}
+
+ul {
+    list-style: none
+}
+
+.appHtml {
+    background-color: #202020cc;
+    overflow-x: hidden;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;

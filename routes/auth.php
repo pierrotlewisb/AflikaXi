@@ -8,6 +8,8 @@ use App\Http\Controllers\Auth\NewPasswordController;
 use App\Http\Controllers\Auth\PasswordController;
 use App\Http\Controllers\Auth\PasswordResetLinkController;
 use App\Http\Controllers\Auth\RegisteredUserController;
+use App\Http\Controllers\Auth\SocialiteController;
+use App\Http\Controllers\Auth\TwoFactorController;
 use App\Http\Controllers\Auth\VerifyEmailController;
 use Illuminate\Support\Facades\Route;
 
@@ -33,6 +35,21 @@ Route::middleware('guest')->group(function () {
 
     Route::post('reset-password', [NewPasswordController::class, 'store'])
         ->name('password.store');
+
+    // OAuth Google / Facebook
+    Route::get('auth/{provider}/redirect', [SocialiteController::class, 'redirect'])
+        ->name('socialite.redirect');
+
+    Route::get('auth/{provider}/callback', [SocialiteController::class, 'callback'])
+        ->name('socialite.callback');
+
+    // 2FA par SMS
+    Route::get('two-factor-challenge', [TwoFactorController::class, 'show'])
+        ->name('two-factor.show');
+    Route::post('two-factor-challenge', [TwoFactorController::class, 'store'])
+        ->name('two-factor.store');
+    Route::post('two-factor-challenge/resend', [TwoFactorController::class, 'resend'])
+        ->name('two-factor.resend');
 });
 
 Route::middleware('auth')->group(function () {

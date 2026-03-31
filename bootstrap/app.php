@@ -16,7 +16,10 @@ return Application::configure(basePath: dirname(__DIR__))
             \Illuminate\Http\Middleware\AddLinkHeadersForPreloadedAssets::class,
         ]);
 
-        //
+        $middleware->alias([
+            'role'         => \App\Http\Middleware\EnsureUserHasRole::class,
+            'kyc.approved' => \App\Http\Middleware\EnsureKycApproved::class,
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions) {
         //

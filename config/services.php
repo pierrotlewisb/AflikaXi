@@ -35,4 +35,32 @@ return [
         ],
     ],
 
+    'sms' => [
+        'driver' => env('SMS_DRIVER', 'log'), // log | africastalking | vonage
+
+        'africastalking' => [
+            'api_key'  => env('AFRICASTALKING_API_KEY'),
+            'username' => env('AFRICASTALKING_USERNAME', 'sandbox'),
+            'sender'   => env('AFRICASTALKING_SENDER', 'AflikaXi'),
+        ],
+
+        'vonage' => [
+            'key'    => env('VONAGE_KEY'),
+            'secret' => env('VONAGE_SECRET'),
+            'from'   => env('VONAGE_SMS_FROM', 'AflikaXi'),
+        ],
+    ],
+
+    'google' => [
+        'client_id'     => env('GOOGLE_CLIENT_ID'),
+        'client_secret' => env('GOOGLE_CLIENT_SECRET'),
+        'redirect'      => env('GOOGLE_REDIRECT_URI', '/auth/google/callback'),
+    ],
+
+    'facebook' => [
+        'client_id'     => env('FACEBOOK_CLIENT_ID'),
+        'client_secret' => env('FACEBOOK_CLIENT_SECRET'),
+        'redirect'      => env('FACEBOOK_REDIRECT_URI', '/auth/facebook/callback'),
+    ],
+
 ];
